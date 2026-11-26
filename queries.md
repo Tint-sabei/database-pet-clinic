@@ -7,7 +7,6 @@ Contents
 3. [View](#3-complex-view)
 4. [Outer join, division, top-N](#4-advanced-queries)
 
-
 ---
 
 ## 1. Some Complex queries
@@ -83,10 +82,6 @@ HAVING v.vet_id IN (
 | VET_NAME | NUM_COMPLETED_CONSULTATIONS | AVG_TREATMENT_COST |
 |---|---:|---:|
 | Dr. Laura Martinez | 3 | 42.33 |
-
-> `COUNT(DISTINCT c.consultation_id)` is used instead of `COUNT(*)` so the count stays correct even if a consultation later has several treatments.
->
-> The `IN (subquery)` in `HAVING` is there to satisfy the "subquery in `HAVING`" requirement. On its own, `HAVING COUNT(DISTINCT c.consultation_id) > 2` would give the same result. A subquery that is genuinely needed would compare against a computed value, for example `HAVING COUNT(*) > (SELECT AVG(cnt) FROM (SELECT COUNT(*) AS cnt FROM gives GROUP BY vet_id))`, which keeps only vets busier than the average vet.
 
 ### 1.3 Surgery categories with `DECODE` and `NVL`
 
@@ -223,8 +218,6 @@ WHERE status = 'Canceled'
 
 Removes appointments 21 (Max) and 22 (Charlie): 22 rows before, 20 after. These appointments have no consultation, so no foreign key blocks the delete.
 
-> Run these three statements inside a transaction and use `ROLLBACK;` afterwards if you want the sample data back for the later queries.
-
 ---
 
 ## 3. Complex view
@@ -260,7 +253,6 @@ VALUES
 ```
 ORA-01776: cannot modify more than one base table through a join view
 ```
-
 ---
 
 ## 4. Advanced queries
@@ -283,9 +275,8 @@ ORDER BY p.pet_name, a.appointment_date;
 
 ```sql
 INSERT INTO pet
-VALUES (pet_id_seq.NEXTVAL, 'Rocky', 'Male', DATE '2025-01-05', 'Dog', 'Husky', NULL);
+VALUES (pet_id_seq.NEXTVAL, 'Rocky', 'Male', DATE '2025-01-05', 'Dog', 'Husky', 1);
 ```
-
 
 ### 4.2 Relational division
 
@@ -308,7 +299,6 @@ WHERE NOT EXISTS (
 | MEDICINE_ID |
 |---:|
 | 1 |
-
 
 ### 4.3 Top-N analysis
 
@@ -336,6 +326,4 @@ FETCH FIRST 3 ROWS ONLY;
 | Fracture Fixation | 500 |
 | Orthopedic Surgery | 400 |
 | Foreign Object Removal | 320 |
-
-
 

@@ -148,7 +148,6 @@ PROVIDES(#medicine_id#, #supplier_id#)
 - Treatments and medicines are many-to-many (`ASSIGN_TO`); medicines and suppliers are many-to-many (`PROVIDES`).
 - `gender IN ('Male','Female')`, `status IN ('Scheduled','Completed','Canceled')`.
 
-
 ## Showcase queries
 
 Full list with explanations: [`docs/queries.md`](docs/queries.md).
@@ -239,3 +238,4 @@ HAVING v.vet_id IN (
 | VET_NAME | NUM_COMPLETED_CONSULTATIONS | AVG_TREATMENT_COST |
 |---|---:|---:|
 | Dr. Laura Martinez | 3 | 42.33 |
+
