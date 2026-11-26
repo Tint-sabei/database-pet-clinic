@@ -16,6 +16,9 @@ A relational database for a veterinary clinic, designed and implemented in **Ora
 Pet owners register their pets. Receptionists schedule appointments. Each appointment leads to a consultation handled by a vet, who prescribes treatments (general, vaccination, or surgery). Treatments use medicines, which are supplied by suppliers.
 
 ## Entity-Relationship Diagram
+<img width="2912" height="8191" alt="ER_Diagram" src="https://github.com/user-attachments/assets/296de518-95f8-407c-9fc2-fe24ad500cae" />
+
+## Conceptual Diagram
 
 ```mermaid
 erDiagram
