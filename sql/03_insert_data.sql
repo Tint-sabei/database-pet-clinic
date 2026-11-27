@@ -1,9 +1,3 @@
--- 03_insert_data.sql
--- Sample data for the veterinary clinic database.
--- Run after 01_sequences.sql and 02_create_tables.sql.
--- IDs in GIVES / ASSIGN_TO / PROVIDES / VACCINATION / SURGERY are explicit (1..n),
--- so run this script on freshly created sequences (use 99_drop_all.sql to reset).
-
 SET VERIFY OFF
 ALTER SESSION SET NLS_LANGUAGE=American;
 

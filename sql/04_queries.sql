@@ -1,6 +1,3 @@
--- 04_queries.sql: complex SELECT queries (sections 1 and 4 of docs/queries.md)
--- Results on the sample data are documented in docs/queries.md.
-
 -- ------------------------------------------------------------
 -- 1.1 Pets with both a vaccination and a surgery
 -- ------------------------------------------------------------
