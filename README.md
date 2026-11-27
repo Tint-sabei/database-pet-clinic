@@ -1,4 +1,4 @@
-<img width="5111" height="8191" alt="conceptual-diagram" src="https://github.com/user-attachments/assets/ad8c35ab-9939-4af2-ac3a-49f12213c637" /># 🐾 Veterinary Clinic Database
+# 🐾 Veterinary Clinic Database
 
 A relational database for a veterinary clinic, designed and implemented in **Oracle SQL**. The project covers the full lifecycle: requirements → ER model → relational schema → normalization (1NF–5NF) → implementation → complex queries → views → query optimization.
 
