@@ -1,4 +1,4 @@
-# 🐾 Veterinary Clinic Database
+<img width="5111" height="8191" alt="conceptual-diagram" src="https://github.com/user-attachments/assets/ad8c35ab-9939-4af2-ac3a-49f12213c637" /># 🐾 Veterinary Clinic Database
 
 A relational database for a veterinary clinic, designed and implemented in **Oracle SQL**. The project covers the full lifecycle: requirements → ER model → relational schema → normalization (1NF–5NF) → implementation → complex queries → views → query optimization.
 
@@ -16,110 +16,13 @@ A relational database for a veterinary clinic, designed and implemented in **Ora
 Pet owners register their pets. Receptionists schedule appointments. Each appointment leads to a consultation handled by a vet, who prescribes treatments (general, vaccination, or surgery). Treatments use medicines, which are supplied by suppliers.
 
 ## Entity-Relationship Diagram
-<img width="2912" height="8191" alt="ER_Diagram" src="https://github.com/user-attachments/assets/296de518-95f8-407c-9fc2-fe24ad500cae" />
+<img width="2912" height="8191" alt="ER-diagram" src="https://github.com/user-attachments/assets/56402e55-5b9e-4187-85e0-93a3f7b6f39c" />
 
 ## Conceptual Diagram
+<img width="5111" height="8191" alt="conceptual-diagram" src="https://github.com/user-attachments/assets/3fd72ebc-372b-4e52-8358-e93b620b94d9" />
 
-```mermaid
-erDiagram
-    OWNER ||--o{ PET : owns
-    PET ||--o{ APPOINTMENT : takes
-    RECEPTIONIST ||--o{ APPOINTMENT : schedules
-    APPOINTMENT ||--o| CONSULTATION : "leads to"
-    CONSULTATION ||--|{ TREATMENT : "results in"
-    CONSULTATION ||--|{ GIVES : "performed via"
-    VET ||--o{ GIVES : performs
-    TREATMENT ||--o| VACCINATION : "is a"
-    TREATMENT ||--o| SURGERY : "is a"
-    TREATMENT ||--|{ ASSIGN_TO : uses
-    MEDICINE ||--o{ ASSIGN_TO : "used in"
-    MEDICINE ||--o{ PROVIDES : "supplied via"
-    SUPPLIER ||--o{ PROVIDES : supplies
 
-    OWNER {
-        int owner_id PK
-        string owner_name
-        string phone_number UK
-        string address
-    }
-    PET {
-        int pet_id PK
-        string pet_name
-        string gender
-        date birthdate
-        string species
-        string breed
-        int owner_id FK
-    }
-    RECEPTIONIST {
-        int receptionist_id PK
-        string name
-    }
-    VET {
-        int vet_id PK
-        string name
-        string specialization
-    }
-    APPOINTMENT {
-        int appointment_id PK
-        string reason
-        date appointment_date
-        date start_time
-        date end_time
-        string status
-        int receptionist_id FK
-        int pet_id FK
-    }
-    CONSULTATION {
-        int consultation_id PK
-        decimal consultation_cost
-        int appointment_id FK
-    }
-    TREATMENT {
-        int treatment_id PK
-        string treatment_type
-        string treatment_name
-        decimal treatment_cost
-        date start_date
-        date end_date
-        string prescription
-        int consultation_id FK
-    }
-    VACCINATION {
-        int vaccination_id PK, FK
-        string disease
-    }
-    SURGERY {
-        int surgery_id PK, FK
-        string surgery_type
-    }
-    MEDICINE {
-        int medicine_id PK
-        string medicine_name
-        string medicine_type
-        date expiry_date
-        decimal price
-        int quantity
-    }
-    SUPPLIER {
-        int supplier_id PK
-        string supplier_name
-        string phone_number
-        string address
-    }
-    GIVES {
-        int consultation_id PK, FK
-        int vet_id PK, FK
-    }
-    ASSIGN_TO {
-        int treatment_id PK, FK
-        int medicine_id PK, FK
-    }
-    PROVIDES {
-        int medicine_id PK, FK
-        int supplier_id PK, FK
-    }
-```
+
 
 ### Relational schema
 
