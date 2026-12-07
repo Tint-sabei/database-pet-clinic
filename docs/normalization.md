@@ -217,8 +217,6 @@ The relation is in 3NF (`specialization` is a prime attribute, being part of a c
 
 Both relations are in BCNF. The project schema already keeps the vet's specialization in `VET`, so this anomaly cannot occur there.
 
-> **Trade-off:** this decomposition loses the dependency `{pet_id, specialization} → vet_id` (it can no longer be checked in a single table). BCNF decompositions are not always dependency-preserving. Here, the rule "one vet per specialization per pet" would need to be enforced with a trigger or a query-based check.
-
 ```mermaid
 flowchart LR
     A["PET_VET_SPECIALIZATION<br/>(pet_id, specialization, vet_id)"]
@@ -280,8 +278,6 @@ Store each independent fact in its own relation.
 | 1 | 5 |
 | 1 | 6 |
 | 2 | 7 |
-
-In the actual schema the medicine link goes through `TREATMENT` and `ASSIGN_TO` rather than directly from `CONSULTATION`, which is the same idea.
 
 ```mermaid
 flowchart LR
@@ -356,9 +352,6 @@ flowchart LR
     A --> C["MEDICINE_TYPE<br/>(medicine_id#, treatment_type#)"]
     A --> D["SUPPLIER_TYPE<br/>(supplier_id#, treatment_type#)"]
 ```
-
-> This rule is **not** part of the current project schema, where `PROVIDES(medicine_id, supplier_id)` is a plain binary relationship and is already in 5NF. The example shows when and how 5NF decomposition would apply.
-
 ---
 
 ## 7. Denormalization
