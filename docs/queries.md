@@ -312,15 +312,6 @@ FROM (SELECT treatment_name, treatment_cost
 WHERE ROWNUM <= 3;
 ```
 
-Oracle 12c+ equivalent:
-
-```sql
-SELECT treatment_name, treatment_cost
-FROM treatment
-ORDER BY treatment_cost DESC
-FETCH FIRST 3 ROWS ONLY;
-```
-
 | TREATMENT_NAME | TREATMENT_COST |
 |---|---:|
 | Fracture Fixation | 500 |
